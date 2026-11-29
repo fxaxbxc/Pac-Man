@@ -740,3 +740,79 @@ void drawResult() {
 
     refresh();
 }
+
+// GAME LOOP
+
+void runGame() {
+
+    bool ulangi = true;
+
+    while (ulangi && berjalan) {
+
+        ulangi = false;
+
+        resetGame();
+
+        int waktuHantu = 0;
+
+        bool sedangBermain = true;
+
+        while (sedangBermain && statusPermainan == 1) {
+
+            int tombol = getch();
+
+            if (tombol != ERR) {
+
+                sedangBermain = handleInput(tombol);
+            }
+
+            if (!sedangBermain) {
+                break;
+            }
+
+            waktuHantu += 30;
+
+            if (waktuHantu >= 300) {
+
+                waktuHantu = 0;
+
+                moveGhosts();
+
+                checkCollision();
+            }
+
+            drawGame();
+
+            usleep(30000);
+        }
+
+        // Menyimpan skor ketika menang atau kalah
+        if (statusPermainan == 2 || statusPermainan == 3) {
+
+            saveScore();
+
+            bool menunggu = true;
+
+            while (menunggu) {
+
+                drawResult();
+
+                int tombol = getch();
+
+                if (tombol == 'r' || tombol == 'R') {
+
+                    ulangi = true;
+
+                    menunggu = false;
+                }
+
+                else if (tombol == 'm' || tombol == 'M') {
+
+                    menunggu = false;
+                }
+
+                usleep(30000);
+            }
+        }
+    }
+}
