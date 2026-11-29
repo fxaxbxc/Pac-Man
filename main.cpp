@@ -816,3 +816,69 @@ void runGame() {
         }
     }
 }
+
+// MAIN
+
+int main() {
+
+    srand(time(nullptr));
+
+    initscr();
+
+    noecho();
+
+    curs_set(0);
+
+    keypad(stdscr, TRUE);
+
+    nodelay(stdscr, TRUE);
+
+    initializeColors();
+
+    if (LINES < 29 || COLS < 50) {
+
+        endwin();
+
+        cout << "Terminal terlalu kecil!" << endl;
+
+        cout << "Gunakan terminal minimal 50 x 29." << endl;
+
+        return 0;
+    }
+
+    while (berjalan) {
+
+        drawMenu();
+
+        int tombol = getch();
+
+        switch (tombol) {
+
+            case '1':
+                runGame();
+                break;
+
+            case '2':
+                showLeaderboard();
+                break;
+
+            case '3':
+                searchPlayer();
+                break;
+
+            case '4':
+                showInstructions();
+                break;
+
+            case '5':
+                berjalan = false;
+                break;
+        }
+
+        usleep(30000);
+    }
+
+    endwin();
+
+    return 0;
+}
