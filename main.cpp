@@ -704,3 +704,39 @@ void showInstructions() {
 
     nodelay(stdscr, TRUE);
 }
+
+// HASIL PERMAINAN
+
+void drawResult() {
+
+    clear();
+
+    if (statusPermainan == 2) {
+
+        attron(COLOR_PAIR(3) | A_BOLD);
+
+        mvprintw(8, 18, "GAME OVER!");
+
+        attroff(COLOR_PAIR(3) | A_BOLD);
+
+    } else {
+
+        attron(COLOR_PAIR(7) | A_BOLD);
+
+        mvprintw(8, 18, "YOU WIN!");
+
+        attroff(COLOR_PAIR(7) | A_BOLD);
+    }
+
+    attron(COLOR_PAIR(2) | A_BOLD);
+
+    mvprintw(11, 15, "FINAL SCORE: %d", skor);
+
+    attroff(COLOR_PAIR(2) | A_BOLD);
+
+    mvprintw(15, 12, "Press R to play again");
+
+    mvprintw(17, 12, "Press M to return to menu");
+
+    refresh();
+}
