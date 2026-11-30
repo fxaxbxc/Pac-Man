@@ -3,6 +3,8 @@
 #include <fstream>
 #include <string>
 #include <cstdlib>
+#include <ctime>
+#include <unistd.h>
 
 using namespace std;
 
@@ -26,7 +28,7 @@ int skor = 0;
 int nyawa = 3;
 int sisaTitik = 0;
 int statusPermainan = 0;
-
+bool berjalan = true;
 bool mulutTerbuka = true;
 
 // Mengatur warna setiap hantu
@@ -405,7 +407,7 @@ void drawGame() {
         // MENGEMBALIKAN POSISI PEMAIN DAN HANTU
         // TANPA MENGUBAH LABIRIN DAN SKOR
 
-        resetpositions();
+        resetPositions();
 
     }
 
@@ -414,17 +416,44 @@ void drawGame() {
          for (int indeks = 0; indeks < JUMLAH_HANTU; indeks++) {
 
             if (pemainX == hantuX[indeks] && pemainY == hantuY[indeks]) {
-                nyaawa--;
+                nyawa--;
                 if (nyawa <= 0) {
                     statusPermainan = 2;
                 } else {
-                    respawnPlayers();
+                    respawn();
                 }
 
-                break
+                break;
                 }
             }
          }
+
+// PERGERAKAN PEMAIN
+
+void movePlayer(int dx, int dy) {
+
+    int tujuanX = pemainX + dx;
+    int tujuanY = pemainY + dy;
+
+    if (!isWall(tujuanX, tujuanY)) {
+
+        pemainX = tujuanX;
+        pemainY = tujuanY;
+
+        if (labirin[pemainY][pemainX] == '.') {
+
+            skor += 10;
+            sisaTitik--;
+
+            labirin[pemainY][pemainX] = ' ';
+        }
+
+        if (sisaTitik == 0) {
+
+            statusPermainan = 3;
+        }
+    }
+}
 
 // INPUT PEMAIN
 
