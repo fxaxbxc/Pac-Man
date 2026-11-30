@@ -482,7 +482,7 @@ bool handleInput(int tombol) {
         case KEY_RIGHT:
         case 'd':
         case 'D':
-            movePlayer(1, 0):
+            movePlayer(1, 0);
             break;
 
         case 'q':
@@ -807,7 +807,7 @@ void runGame() {
 
                 moveGhosts();
 
-                checkCollision();
+                chekCollision();
             }
 
             drawGame();
