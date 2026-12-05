@@ -31,6 +31,8 @@ int statusPermainan = 0;
 bool berjalan = true;
 bool mulutTerbuka = true;
 
+void pauseGame();
+
 // Mengatur warna setiap hantu
 int warnaHantu[JUMLAH_HANTU] = {
     3, 4, 5, 7
@@ -342,7 +344,7 @@ void drawGame() {
     drawGhosts();
 
     mvprintw(26, 2, "WASD / ARROWS: MOVE");
-    mvprintw(27, 2, "Q: BACK TO MENU");
+    mvprintw(27, 2, " P: PAUSE | Q: BACK TO MENU");
  
     refresh();
 
@@ -484,17 +486,22 @@ bool handleInput(int tombol) {
         case 'D':
             movePlayer(1, 0);
             break;
+        
+        case 'p':
+        case 'P':
+            pauseGame();
 
+        if (statusPermainan == 0) {
+            return false;
+        }
+        break;
+        
         case 'q':
         case 'Q':
             return false;
     }
     return true;
 }
-
-
-
-     
 
 // Membaca text file
 
@@ -768,6 +775,45 @@ void drawResult() {
     mvprintw(17, 12, "Press M to return to menu");
 
     refresh();
+}
+
+// PAUSE GAME
+
+void pauseGame() {
+
+    nodelay(stdscr, FALSE);
+
+    while (true) {
+
+        clear();
+
+        attron(COLOR_PAIR(2) | A_BOLD);
+
+        mvprintw(10, 20, "=== GAME PAUSED ===");
+
+        attroff(COLOR_PAIR(2) | A_BOLD);
+
+        mvprintw(13, 15, "Press P to resume");
+        mvprintw(15, 15, "Press Q to return to menu");
+
+        refresh();
+
+        int tombol = getch();
+
+        if (tombol == 'p' || tombol == 'P') {
+
+            break;
+        }
+
+        else if (tombol == 'q' || tombol == 'Q') {
+
+            statusPermainan = 0;
+
+            break;
+        }
+    }
+
+    nodelay(stdscr, TRUE);
 }
 
 // GAME LOOP
